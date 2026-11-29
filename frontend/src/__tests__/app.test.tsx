@@ -267,38 +267,51 @@ describe('Frontend Features & Bug Fixes', () => {
     }
   });
 
-  it('renders all 12 world clock zones and toggles between 12h and 24h formats', async () => {
+  it('renders all 15 world clock zones with date/day and toggles between 12h and 24h formats', async () => {
     const user = userEvent.setup();
     const fixedDate = new Date('2026-11-30T15:30:00Z');
     const { container } = render(<WorldClocksCard currentDate={fixedDate} />);
 
     expect(screen.getByText('World clocks')).toBeInTheDocument();
     const tiles = container.querySelectorAll('[data-world-clock]');
-    expect(tiles).toHaveLength(12);
-    for (const [id, title] of [
+    expect(tiles).toHaveLength(15);
+    const expectedOrder: [string, string][] = [
       ['ny', 'New York'],
       ['ca', 'California'],
       ['lon', 'London'],
-      ['dub', 'Dublin'],
+      ['tor', 'Toronto'],
       ['ber', 'Berlin'],
       ['ams', 'Amsterdam'],
-      ['par', 'Paris'],
-      ['dxb', 'Dubai'],
-      ['doh', 'Doha'],
-      ['ruh', 'Riyadh'],
-      ['sin', 'Singapore'],
+      ['zrh', 'Zurich'],
       ['syd', 'Sydney'],
-    ]) {
+      ['dub', 'Dublin'],
+      ['dxb', 'Dubai'],
+      ['par', 'Paris'],
+      ['sin', 'Singapore'],
+      ['ruh', 'Riyadh'],
+      ['doh', 'Doha'],
+      ['ist', 'Istanbul'],
+    ];
+    expect(Array.from(tiles).map((el) => el.getAttribute('data-world-clock'))).toEqual(
+      expectedOrder.map(([id]) => id)
+    );
+    for (const [id, title] of expectedOrder) {
       const tile = container.querySelector(`[data-world-clock="${id}"]`) as HTMLElement;
       expect(tile).toBeTruthy();
       expect(tile).toHaveTextContent(title);
     }
 
-    // London at 15:30 UTC in late November (GMT) -> 03:30 PM in 12h mode
+    // London at 15:30 UTC in late November (GMT) -> Mon, Nov 30 and 03:30 PM in 12h mode
     const londonTile = container.querySelector('[data-world-clock="lon"]') as HTMLElement;
     expect(londonTile).toBeTruthy();
+    expect(within(londonTile).getByText('Mon, Nov 30')).toBeInTheDocument();
     expect(within(londonTile).getByText('03:30')).toBeInTheDocument();
     expect(within(londonTile).getByText('PM')).toBeInTheDocument();
+
+    // Sydney at 15:30 UTC (AEDT, UTC+11) -> rolls over to Tue, Dec 1
+    const sydneyTile = container.querySelector('[data-world-clock="syd"]') as HTMLElement;
+    expect(sydneyTile).toBeTruthy();
+    expect(within(sydneyTile).getByText('Tue, Dec 1')).toBeInTheDocument();
 
     // Toggle to 24h mode
     await user.click(screen.getByRole('button', { name: /Switch to 24-hour format/i }));

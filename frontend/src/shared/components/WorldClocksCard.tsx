@@ -12,15 +12,18 @@ const WORLD_CLOCK_ZONES: WorldClockZone[] = [
   { id: 'ny', title: 'New York', region: 'US', timeZone: 'America/New_York' },
   { id: 'ca', title: 'California', region: 'US', timeZone: 'America/Los_Angeles' },
   { id: 'lon', title: 'London', region: 'UK', timeZone: 'Europe/London' },
-  { id: 'dub', title: 'Dublin', region: 'Ireland', timeZone: 'Europe/Dublin' },
+  { id: 'tor', title: 'Toronto', region: 'Canada', timeZone: 'America/Toronto' },
   { id: 'ber', title: 'Berlin', region: 'Germany', timeZone: 'Europe/Berlin' },
   { id: 'ams', title: 'Amsterdam', region: 'Netherlands', timeZone: 'Europe/Amsterdam' },
-  { id: 'par', title: 'Paris', region: 'France', timeZone: 'Europe/Paris' },
-  { id: 'dxb', title: 'Dubai', region: 'UAE', timeZone: 'Asia/Dubai' },
-  { id: 'doh', title: 'Doha', region: 'Qatar', timeZone: 'Asia/Qatar' },
-  { id: 'ruh', title: 'Riyadh', region: 'Saudi Arabia', timeZone: 'Asia/Riyadh' },
-  { id: 'sin', title: 'Singapore', region: 'Singapore', timeZone: 'Asia/Singapore' },
+  { id: 'zrh', title: 'Zurich', region: 'Switzerland', timeZone: 'Europe/Zurich' },
   { id: 'syd', title: 'Sydney', region: 'Australia', timeZone: 'Australia/Sydney' },
+  { id: 'dub', title: 'Dublin', region: 'Ireland', timeZone: 'Europe/Dublin' },
+  { id: 'dxb', title: 'Dubai', region: 'UAE', timeZone: 'Asia/Dubai' },
+  { id: 'par', title: 'Paris', region: 'France', timeZone: 'Europe/Paris' },
+  { id: 'sin', title: 'Singapore', region: 'Singapore', timeZone: 'Asia/Singapore' },
+  { id: 'ruh', title: 'Riyadh', region: 'Saudi Arabia', timeZone: 'Asia/Riyadh' },
+  { id: 'doh', title: 'Doha', region: 'Qatar', timeZone: 'Asia/Qatar' },
+  { id: 'ist', title: 'Istanbul', region: 'Turkey', timeZone: 'Europe/Istanbul' },
 ];
 
 const USE_24H_STORAGE_KEY = 'zvision:worldClocks:use24h';
@@ -28,7 +31,7 @@ const USE_24H_STORAGE_KEY = 'zvision:worldClocks:use24h';
 interface ZonedClockInfo {
   timeText: string;
   period: string;
-  weekday: string;
+  dateLabel: string;
   offsetLabel: string;
   tzShort: string;
   isBusinessHours: boolean;
@@ -83,6 +86,8 @@ const getClockInfo = (
   const displayParts = new Intl.DateTimeFormat('en-US', {
     timeZone,
     weekday: 'short',
+    month: 'short',
+    day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     hour12: !use24h,
@@ -93,6 +98,8 @@ const getClockInfo = (
   let minute = '00';
   let period = '';
   let weekday = '';
+  let month = '';
+  let day = '';
   let tzShort = '';
 
   for (const part of displayParts) {
@@ -108,6 +115,12 @@ const getClockInfo = (
         break;
       case 'weekday':
         weekday = part.value;
+        break;
+      case 'month':
+        month = part.value;
+        break;
+      case 'day':
+        day = part.value;
         break;
       case 'timeZoneName':
         tzShort = part.value;
@@ -135,7 +148,7 @@ const getClockInfo = (
   return {
     timeText: `${hour}:${minute}`,
     period,
-    weekday,
+    dateLabel: `${weekday}, ${month} ${day}`,
     offsetLabel,
     tzShort: cleanTz,
     isBusinessHours,
@@ -241,9 +254,11 @@ const WorldClocksCard: React.FC<WorldClocksCardProps> = ({ currentDate: initialD
                 )}
               </div>
 
+              <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                {info.dateLabel}
+              </div>
+
               <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">
-                <span>{info.weekday}</span>
-                <span className="mx-1">·</span>
                 <span>{info.offsetLabel}</span>
                 {info.tzShort && (
                   <>
