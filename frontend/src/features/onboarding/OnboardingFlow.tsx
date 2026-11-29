@@ -282,6 +282,11 @@ const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ isDarkMode, onToggleThe
                       desc: 'Monthly calendar view with weekend highlight',
                     },
                     {
+                      key: 'worldClocks',
+                      title: 'World Clocks',
+                      desc: 'Client time zones across US, UK, Europe, Gulf & APAC',
+                    },
+                    {
                       key: 'fitness',
                       title: 'Fitness Progress',
                       desc: 'Track measurements, workouts & target dates',

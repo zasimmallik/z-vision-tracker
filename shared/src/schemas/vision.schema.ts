@@ -143,6 +143,7 @@ export const prayerSettingsSchema: z.ZodType<PrayerSettings> = z.object({
 export const dashboardCardIdSchema: z.ZodType<DashboardCardId> = z.enum([
   'clock',
   'prayerTimes',
+  'worldClocks',
   'ramadan',
   'calendar',
   'countdowns',
@@ -154,6 +155,7 @@ export const dashboardCardIdSchema: z.ZodType<DashboardCardId> = z.enum([
 
 export const dashboardWidgetsSchema: z.ZodType<DashboardWidgets> = z.object({
   prayerTimes: z.boolean(),
+  worldClocks: z.boolean(),
   ramadan: z.boolean(),
   fitness: z.boolean(),
   calories: z.boolean(),
@@ -309,6 +311,10 @@ export const validateBackupPayload = (raw: unknown): VisionBackupPayload => {
       typeof settingsRaw.widgets?.prayerTimes === 'boolean'
         ? settingsRaw.widgets.prayerTimes
         : DEFAULT_WIDGETS_EXISTING.prayerTimes,
+    worldClocks:
+      typeof settingsRaw.widgets?.worldClocks === 'boolean'
+        ? settingsRaw.widgets.worldClocks
+        : DEFAULT_WIDGETS_EXISTING.worldClocks,
     ramadan:
       typeof settingsRaw.widgets?.ramadan === 'boolean'
         ? settingsRaw.widgets.ramadan

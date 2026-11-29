@@ -15,6 +15,7 @@ import type {
 
 export const DEFAULT_WIDGETS_EXISTING: DashboardWidgets = {
   prayerTimes: true,
+  worldClocks: true,
   ramadan: false,
   fitness: true,
   calories: false,
@@ -24,6 +25,7 @@ export const DEFAULT_WIDGETS_EXISTING: DashboardWidgets = {
 
 export const DEFAULT_WIDGETS_NEW_USER: DashboardWidgets = {
   prayerTimes: true,
+  worldClocks: true,
   ramadan: false,
   fitness: true,
   calories: true,
@@ -37,6 +39,7 @@ export const DEFAULT_MOBILE_ORDER: DashboardCardId[] = [
   'countdowns',
   'calendar',
   'missions',
+  'worldClocks',
   'fitness',
   'journaling',
   'ramadan',
@@ -44,7 +47,7 @@ export const DEFAULT_MOBILE_ORDER: DashboardCardId[] = [
 ];
 
 export const DEFAULT_DASHBOARD_LAYOUT: DashboardLayout = {
-  primary: ['clock', 'prayerTimes', 'calendar', 'missions', 'journaling', 'ramadan'],
+  primary: ['clock', 'prayerTimes', 'worldClocks', 'calendar', 'missions', 'journaling', 'ramadan'],
   secondary: ['countdowns', 'fitness', 'calories'],
   mobile: [...DEFAULT_MOBILE_ORDER],
 };
@@ -52,6 +55,7 @@ export const DEFAULT_DASHBOARD_LAYOUT: DashboardLayout = {
 const ALL_CARD_IDS: DashboardCardId[] = [
   'clock',
   'prayerTimes',
+  'worldClocks',
   'ramadan',
   'calendar',
   'countdowns',
@@ -68,6 +72,8 @@ export const isCardEnabled = (
   switch (id) {
     case 'prayerTimes':
       return widgets.prayerTimes;
+    case 'worldClocks':
+      return widgets.worldClocks;
     case 'ramadan':
       return widgets.ramadan;
     case 'calendar':

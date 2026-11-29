@@ -119,6 +119,7 @@ export type WeekendHighlight = 'friday' | 'sat-sun' | 'none';
 export type DashboardCardId =
   | 'clock'
   | 'prayerTimes'
+  | 'worldClocks'
   | 'ramadan'
   | 'calendar'
   | 'countdowns'
@@ -129,6 +130,7 @@ export type DashboardCardId =
 
 export interface DashboardWidgets {
   prayerTimes: boolean;
+  worldClocks: boolean;
   ramadan: boolean;
   fitness: boolean;
   calories: boolean;

@@ -337,6 +337,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
                     {(
                       [
                         { key: 'calendar', label: 'Calendar' },
+                        { key: 'worldClocks', label: 'World Clocks' },
                         { key: 'prayerTimes', label: 'Prayer Times' },
                         { key: 'ramadan', label: 'Ramadan Calendar' },
                         { key: 'fitness', label: 'Fitness Progress' },

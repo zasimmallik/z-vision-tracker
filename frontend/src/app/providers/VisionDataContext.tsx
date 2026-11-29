@@ -84,6 +84,7 @@ const createInitialDemoData = () => {
     templateMode: 'starter',
     widgets: {
       prayerTimes: true,
+      worldClocks: true,
       ramadan: true,
       fitness: true,
       calories: true,

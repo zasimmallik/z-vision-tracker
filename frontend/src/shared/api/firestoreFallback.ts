@@ -93,6 +93,7 @@ const calorieLogsCollectionRef = (uid: string) =>
 
 interface LocalPrefsCache {
   layout?: DashboardLayout;
+  worldClocksWidget?: boolean;
   ramadanWidget?: boolean;
   caloriesWidget?: boolean;
   ramadan?: RamadanData;
@@ -139,6 +140,12 @@ const normalizeWidgets = (
 ): DashboardWidgets => ({
   prayerTimes:
     typeof raw?.prayerTimes === 'boolean' ? raw.prayerTimes : fallback.prayerTimes,
+  worldClocks:
+    typeof raw?.worldClocks === 'boolean'
+      ? raw.worldClocks
+      : typeof cache?.worldClocksWidget === 'boolean'
+        ? cache.worldClocksWidget
+        : fallback.worldClocks,
   ramadan:
     typeof raw?.ramadan === 'boolean'
       ? raw.ramadan
@@ -342,6 +349,7 @@ export const firestoreFallback = {
 
     writeLocalCache(uid, {
       layout: payload.settings.layout,
+      worldClocksWidget: payload.settings.widgets?.worldClocks,
       ramadanWidget: payload.settings.widgets?.ramadan,
       caloriesWidget: payload.settings.widgets?.calories,
       ramadan: payload.ramadan,
@@ -437,6 +445,7 @@ export const firestoreFallback = {
 
     writeLocalCache(uid, {
       layout: normalized.layout,
+      worldClocksWidget: widgets.worldClocks,
       ramadanWidget: widgets.ramadan,
       caloriesWidget: widgets.calories,
     });

@@ -51,6 +51,7 @@ const normalizeWidgets = (
   fallback: DashboardWidgets = DEFAULT_WIDGETS_EXISTING
 ): DashboardWidgets => ({
   prayerTimes: typeof raw?.prayerTimes === 'boolean' ? raw.prayerTimes : fallback.prayerTimes,
+  worldClocks: typeof raw?.worldClocks === 'boolean' ? raw.worldClocks : fallback.worldClocks,
   ramadan: typeof raw?.ramadan === 'boolean' ? raw.ramadan : fallback.ramadan,
   fitness: typeof raw?.fitness === 'boolean' ? raw.fitness : fallback.fitness,
   calories: typeof raw?.calories === 'boolean' ? raw.calories : fallback.calories,

@@ -273,3 +273,11 @@ export const ColumnsIcon: React.FC<IconProps> = ({ className = 'w-4 h-4 shrink-0
     <path d="M12 3v18" />
   </svg>
 );
+
+export const GlobeIcon: React.FC<IconProps> = ({ className = 'w-4 h-4 shrink-0' }) => (
+  <svg {...baseProps} className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20" />
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  </svg>
+);

@@ -10,6 +10,7 @@ import { Modal } from '../shared/components/Modal';
 import Journaling from '../features/journaling/Journaling';
 import RamadanCalendarCard from '../features/ramadan/RamadanCalendarCard';
 import CalorieTrackerCard from '../features/calories/CalorieTrackerCard';
+import WorldClocksCard from '../shared/components/WorldClocksCard';
 
 const renderWithDemo = (ui: React.ReactElement) => {
   return render(
@@ -264,5 +265,45 @@ describe('Frontend Features & Bug Fixes', () => {
         value: originalMatchMedia,
       });
     }
+  });
+
+  it('renders all 12 world clock zones and toggles between 12h and 24h formats', async () => {
+    const user = userEvent.setup();
+    const fixedDate = new Date('2026-11-30T15:30:00Z');
+    const { container } = render(<WorldClocksCard currentDate={fixedDate} />);
+
+    expect(screen.getByText('World clocks')).toBeInTheDocument();
+    const tiles = container.querySelectorAll('[data-world-clock]');
+    expect(tiles).toHaveLength(12);
+    for (const [id, title] of [
+      ['ny', 'New York'],
+      ['ca', 'California'],
+      ['lon', 'London'],
+      ['dub', 'Dublin'],
+      ['ber', 'Berlin'],
+      ['ams', 'Amsterdam'],
+      ['par', 'Paris'],
+      ['dxb', 'Dubai'],
+      ['doh', 'Doha'],
+      ['ruh', 'Riyadh'],
+      ['sin', 'Singapore'],
+      ['syd', 'Sydney'],
+    ]) {
+      const tile = container.querySelector(`[data-world-clock="${id}"]`) as HTMLElement;
+      expect(tile).toBeTruthy();
+      expect(tile).toHaveTextContent(title);
+    }
+
+    // London at 15:30 UTC in late November (GMT) -> 03:30 PM in 12h mode
+    const londonTile = container.querySelector('[data-world-clock="lon"]') as HTMLElement;
+    expect(londonTile).toBeTruthy();
+    expect(within(londonTile).getByText('03:30')).toBeInTheDocument();
+    expect(within(londonTile).getByText('PM')).toBeInTheDocument();
+
+    // Toggle to 24h mode
+    await user.click(screen.getByRole('button', { name: /Switch to 24-hour format/i }));
+    expect(screen.getByRole('button', { name: /Switch to 12-hour format/i })).toHaveTextContent('24h');
+    expect(within(londonTile).getByText('15:30')).toBeInTheDocument();
+    expect(within(londonTile).queryByText('PM')).not.toBeInTheDocument();
   });
 });

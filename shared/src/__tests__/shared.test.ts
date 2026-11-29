@@ -135,6 +135,7 @@ describe('@z-vision/shared', () => {
       'clock',
       'ramadan',
       'missions',
+      'worldClocks',
       'journaling',
       'prayerTimes',
       'calendar',
@@ -172,6 +173,7 @@ describe('@z-vision/shared', () => {
       'prayerTimes',
       'calendar',
       'missions',
+      'worldClocks',
       'ramadan',
     ]);
     expect(reconciled.mobile).not.toContain('calories');
@@ -184,6 +186,7 @@ describe('@z-vision/shared', () => {
       'clock',
       'fitness',
       'prayerTimes',
+      'worldClocks',
       'calendar',
       'missions',
       'journaling',
@@ -217,6 +220,7 @@ describe('@z-vision/shared', () => {
         },
         widgets: {
           prayerTimes: true,
+          worldClocks: true,
           ramadan: false,
           fitness: true,
           calories: false,
@@ -224,7 +228,7 @@ describe('@z-vision/shared', () => {
           calendar: true,
         },
         layout: {
-          primary: ['clock', 'prayerTimes', 'calendar', 'missions', 'journaling'],
+          primary: ['clock', 'prayerTimes', 'worldClocks', 'calendar', 'missions', 'journaling'],
           secondary: ['countdowns', 'fitness'],
           mobile: customMobile,
         },

@@ -46,6 +46,7 @@ import { useAuth } from '../../app/providers/AuthContext';
 import { useVisionData } from '../../app/providers/VisionDataContext';
 import { useMediaQuery } from '../../shared/hooks/useMediaQuery';
 import Clock from '../../shared/components/Clock';
+import WorldClocksCard from '../../shared/components/WorldClocksCard';
 import Calendar from '../../shared/components/Calendar';
 import { VisionThemeToggle } from '../../shared/components/VisionThemeToggle';
 import { ConfirmDialog } from '../../shared/components/Modal';
@@ -67,6 +68,7 @@ import {
   CompassIcon,
   EditIcon,
   FlameIcon,
+  GlobeIcon,
   GripVerticalIcon,
   LayersIcon,
   LogOutIcon,
@@ -96,6 +98,7 @@ interface DashboardShellProps {
 const CARD_LABELS: Record<DashboardCardId, string> = {
   clock: 'Clock',
   prayerTimes: 'Prayer times',
+  worldClocks: 'World clocks',
   ramadan: 'Ramadan calendar',
   calendar: 'Calendar',
   countdowns: 'Countdowns',
@@ -111,6 +114,8 @@ const renderCardIcon = (cardId: DashboardCardId): React.ReactNode => {
       return <ClockIcon className="w-4 h-4" />;
     case 'prayerTimes':
       return <CompassIcon className="w-4 h-4" />;
+    case 'worldClocks':
+      return <GlobeIcon className="w-4 h-4" />;
     case 'ramadan':
       return <MoonStarIcon className="w-4 h-4" />;
     case 'calendar':
@@ -508,6 +513,12 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({
         return (
           <section className="surface-card p-5 h-full">
             <PrayerTimesCard embedded />
+          </section>
+        );
+      case 'worldClocks':
+        return (
+          <section className="surface-card p-5 sm:p-6">
+            <WorldClocksCard />
           </section>
         );
       case 'ramadan':

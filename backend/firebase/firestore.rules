@@ -52,7 +52,8 @@ service cloud.firestore {
     //                       timezone, calculationMethod, madhab)
     //      Optional fields:
     //        - widgets: map (keys subset of: prayerTimes, ramadan, fitness,
-    //                        calories, journaling, calendar; each value bool)
+    //                        calories, journaling, calendar, worldClocks;
+    //                        each value bool)
     //        - weekendHighlight: string ('friday' | 'sat-sun' | 'none')
     //        - layout: map (keys subset of: primary, secondary, mobile; each list <= 15 items)
     //        - updatedAt: timestamp | int | float (>= 0)
@@ -236,14 +237,16 @@ service cloud.firestore {
           'fitness',
           'calories',
           'journaling',
-          'calendar'
+          'calendar',
+          'worldClocks'
         ]) &&
         (!('prayerTimes' in widgets) || widgets.prayerTimes is bool) &&
         (!('ramadan' in widgets) || widgets.ramadan is bool) &&
         (!('fitness' in widgets) || widgets.fitness is bool) &&
         (!('calories' in widgets) || widgets.calories is bool) &&
         (!('journaling' in widgets) || widgets.journaling is bool) &&
-        (!('calendar' in widgets) || widgets.calendar is bool);
+        (!('calendar' in widgets) || widgets.calendar is bool) &&
+        (!('worldClocks' in widgets) || widgets.worldClocks is bool);
     }
 
     function isValidDashboardLayout(layout) {
